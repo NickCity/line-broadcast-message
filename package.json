@@ -4,6 +4,10 @@
   "description": "LINE Broadcast Message for GitHub Actions",
   "type": "module",
   "main": "index.js",
+  "scripts": {
+    "build": "rollup --config rollup.config.js",
+    "test": "node --test test/run.test.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NickCity/line-broadcast-message.git"
@@ -21,5 +25,13 @@
   "homepage": "https://github.com/NickCity/line-broadcast-message#readme",
   "dependencies": {
     "@actions/core": "3.0.1"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "rollup": "^4.57.1"
+  },
+  "overrides": {
+    "undici": "6.29.2"
   }
 }

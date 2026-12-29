@@ -7,9 +7,21 @@ inputs:
   message:
     description: Message
     required: true
+  retry_key:
+    description: Optional hex UUID sent as X-Line-Retry-Key. When omitted, a new UUID is generated for this execution only. Set this to reuse the same key across workflow re-runs.
+    required: false
+  timeout_ms:
+    description: Per-request timeout in milliseconds
+    required: false
+    default: '30000'
+outputs:
+  request_id:
+    description: X-Line-Request-Id from the last LINE response
+  accepted_request_id:
+    description: X-Line-Accepted-Request-Id when HTTP 409 indicates the retry key was already accepted
 runs:
   using: node24
-  main: index.js
+  main: dist/index.js
 branding:
   icon: message-circle
   color: green
